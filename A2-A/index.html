@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activitat avaluable 2</title>
+    <link rel="stylesheet" href="estils.css">
+</head>
+
+<!--
+afegirTasca -> addTask
+eliminarTasca -> removeTask
+canviarEstat -> toggleTask
+mostrarTasques -> showTasks
+-->
+
+<body onload="showTasks()">
+    <div id="botons">
+        <button onclick="addTask(showTasks)">Afegir tasca</button>
+        <button onclick="removeTask(showTasks)">Eliminar tasca</button>
+        <button onclick="toggleTask(showTasks)">Canviar estat d'una tasca</button>
+    </div>
+    <h2>Llista de Tasques</h2>
+    <div id="tasques">
+       <!--
+         <div class="tasca">
+            <div class="item">
+                <p>ID - NOM</p>
+            </div>
+            <div class="item">
+                <p>ESTAT</p>
+            </div>
+        </div>
+        -->
+    </div>
+</body>
+<script src="main.js" type="module"></script>
+</html>  

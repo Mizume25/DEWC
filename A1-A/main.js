@@ -4,6 +4,9 @@ let DEFAULT_VALUE = false
 let students = []
 let grades = []
 
+/**
+ * Inicia el programa preguntando si prefieres insertar valores o hacer los por defecto
+ */
 const init = () => {
    let msg = "";
    let action;
@@ -35,7 +38,9 @@ const init = () => {
   }
 }
 
-
+/**
+ * Funcion Principal del programa ejecuta un while hasta que el usuario no introduzca 0 
+ */
 
 const main = () => {
   let output = 1

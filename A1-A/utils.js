@@ -1,9 +1,11 @@
-/** Menu's Principales */
+/** Menu Inicial */
 export const initMenu = `
     [1] - Valores por defecto
     [2] - Valores Propios
     Introduzca accion a realizar:
 `
+
+/** Menu Principal */
 export const mainMenu = `
 [1] - Ver notas
 [2] - Clasificación aprobado/suspendido
@@ -23,12 +25,12 @@ export const DEFAULT_GRADES = [10, 8, 6, 5, 3]
 export const DEFAULT_STUDENTS = ["Anna", "Jordi", "Marta", "Pau", "Laia"];
 
 
-/** Render Normal */
+/** Render Normal de Estudiantes */
 export const renderStudents = (students, grades) => {
     return students.map((p, i) => `${p} - ${grades[i]}`).join('\n');
 }
 
-/** Render con clasificacion */
+/** Render con clasificaciones */
 export const renderIsApproved = (students, grades) => {
     return students.map((p, i) => {
         const IsApproved = grades[i] >= 5 ? "Aprobado" : "Suspendido"
@@ -46,6 +48,7 @@ export const renderAvarageGrades = (students, grades) => {
         total += p
     })
     let avarege = total / students.length
+
     return `Nota Promedio de los Estudiantes: ${avarege.toFixed(2)}`
 }
 
@@ -77,7 +80,11 @@ export const renderStatusGrade = (students, grades) => {
 
 }
 
-
+/**
+ * 
+ * Switch que itera las diferntes funciones
+ * @returns 
+ */
 export const services = (action, students, grades) => {
   let num = 1;
   switch (action) {
@@ -160,7 +167,7 @@ export const setStudentGrade = (i) => {
             grade > 10
         ) {
             alert("Por favor, introduce una nota válida (número entre 0 y 10).");
-            grade = NaN; // Reinicia para repetir el bucle
+            grade = NaN; 
         }
     } while (isNaN(grade));
 
