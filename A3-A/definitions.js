@@ -15,7 +15,7 @@ export const INVENTORY = {
             id: 2,
             title: "God of War",
             plataform: "PlayStation 4",
-            stock: 5
+            stock: 20
         },
         {
             id: 3,
@@ -108,7 +108,10 @@ export const INVENTORY = {
         return this.games.filter((p) => p.stock > 0)
     },
     maxStock() {
-         return Math.max(...this.games.map(p => p.stock))
+
+        const max = Math.max(...this.games.map(p => p.stock))
+
+        return this.games.filter((p) => p.stock === max )
     }
 
 

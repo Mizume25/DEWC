@@ -1,7 +1,3 @@
-/**
- * Novedad - Constante que limita el campo "plataform"
- */
-
 export const ALLOW_PLATAFORM = {
   playstation: "playstation",
   xbox: "xbox",

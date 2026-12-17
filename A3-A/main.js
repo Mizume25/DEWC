@@ -1,27 +1,26 @@
 import { INVENTORY } from './definitions.js'
 
-const test = (accion, mostrar) => {
-    
-    const titulo = accion.toString().replace(/^\(\)\s*=>\s*/, '');
-    console.log(`\n=== ${titulo} ===`);
+const test = (fn, show) => {
     try {
-        const resultado = accion();
-        console.table(mostrar ? mostrar() : resultado);
+        const resultado = fn();
+        console.table(show ? show() : resultado);
     } catch (error) {
         console.error(`ERROR: ${error.message}`);
     }
 };
 
-const inventario = () => INVENTORY.games;
 
-test(inventario);
 
-test(() => INVENTORY.add("The Witcher 3", "PC", 10), inventario);
-test(() => INVENTORY.add("Spider-Man 2", "Sega", 3), inventario);
-test(() => INVENTORY.add("Hades", "PC", -2), inventario);
+const show = () => INVENTORY.games;
+
+test(show);
+
+test(() => INVENTORY.add("The Witcher 3", "PC", 10), show);
+test(() => INVENTORY.add("Spider-Man 2", "Sega", 3), show);
+test(() => INVENTORY.add("Hades", "PC", -2), show);
 
 test(() => INVENTORY.changeStock(3, 20), () => INVENTORY.games.find((g) => g.id === 3));
-test(() => INVENTORY.changeStock(99, 5), inventario);
+test(() => INVENTORY.changeStock(99, 5), show);
 
 test(() => INVENTORY.filterPlataform("PC"));
 test(() => INVENTORY.filterPlataform("Sega"));
